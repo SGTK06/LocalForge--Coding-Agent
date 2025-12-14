@@ -1,3 +1,4 @@
 dotenv
 langchain
 langgraph
+ollama
