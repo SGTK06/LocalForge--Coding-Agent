@@ -1,4 +1,4 @@
-from config import CODING_AGENT
+from config import CODING_AGENT, CONTEXT_SIZE, MODEL_TEMP, GPU_LAYERS, CPU_CORES
 
 from langchain_ollama import ChatOllama
 
@@ -9,7 +9,10 @@ class CodingAgent:
         self.agent = ChatOllama(
             model=CODING_AGENT,
             validate_model_on_init=True,
-            temperature=0
+            temperature=MODEL_TEMP,
+            num_ctx=CONTEXT_SIZE,
+            num_gpu=GPU_LAYERS,
+            num_thread=CPU_CORES
         ).bind_tools(tools)
 
         self.systemPrompt = """You are a software engineer"""
