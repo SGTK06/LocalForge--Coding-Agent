@@ -25,9 +25,8 @@ class CodingAgent:
                                files and run the software to ensure there are no runtime errors. Return
                                a summary of the additions or modifications made to the codebase.""")
 
-    def invoke(self, state : MessageState):
-        operationInstruction = [self.systemPrompt] + state["user_message"]
-        response = self.agent.invoke(operationInstruction)
-        return response.content
+    def invoke(self, state: MessageState):
+        messages = [self.systemPrompt] + state["messages"]
+        return self.agent.invoke(messages).content
 
 

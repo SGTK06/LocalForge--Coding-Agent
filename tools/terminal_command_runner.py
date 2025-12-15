@@ -52,7 +52,10 @@ def run_terminal_command(command: str) -> str:
         if arg.startswith("-"):
             if not any(arg.startswith(a) for a in allowed_args if a.startswith("-")):
                 raise PermissionError(f"Flag '{arg}' not allowed")
-        elif "*" not in allowed_args and arg not in allowed_args:
+        elif not any(
+            a == "*" or arg == a or (a.startswith("*") and arg.endswith(a[1:]))
+            for a in allowed_args
+        ):
             raise PermissionError(f"Argument '{arg}' not allowed")
 
     for restr_op in RESTRICTED_CMD_OPERATORS:
@@ -60,7 +63,7 @@ def run_terminal_command(command: str) -> str:
             raise PermissionError(f"Operator '{restr_op}' not allowed")
 
     result = subprocess.run(
-        args,
+        cmd_args,
         cwd=WORK_DIR,
         capture_output=True,
         text=True,
