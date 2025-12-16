@@ -1,6 +1,6 @@
 from pathlib import Path
 
-WORK_DIR = Path("/codebase")
+WORK_DIR = Path(__file__).resolve().parent / "codebase"
 
 ALLOWED_CMDS = {
     # Python

@@ -26,7 +26,8 @@ class CodingAgent:
                                a summary of the additions or modifications made to the codebase.""")
 
     def invoke(self, state: MessageState):
-        messages = [self.systemPrompt] + state["messages"]
-        return self.agent.invoke(messages).content
+        response = self.agent.invoke([self.systemPrompt] + list(state["messages"]))
+        print(response)
+        return response
 
 
