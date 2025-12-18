@@ -1,59 +1,72 @@
-# Simple Calculator Program
+#!/usr/bin/env python3
+"""
+Simple command-line calculator.
 
-def add(x, y):
-    """Addition function"""
-    return x + y
+It supports addition, subtraction, multiplication, and division.
+The user can enter an expression like:
+    5 + 3
+or
+    10 / 2
 
-def subtract(x, y):
-    """Subtraction function"""
-    return x - y
+The program will output the result or an error message for invalid input.
+"""
 
-def multiply(x, y):
-    """Multiplication function"""
-    return x * y
+import sys
+import operator
 
-def divide(x, y):
-    """Division function"""
-    if y == 0:
-        raise ValueError("Cannot divide by zero!")
-    return x / y
+# Mapping from operator symbol to function
+OPS = {
+    '+': operator.add,
+    '-': operator.sub,
+    '*': operator.mul,
+    '/': operator.truediv,
+}
+
+
+def evaluate(expr: str):
+    """
+    Parse a simple binary expression of the form:
+        <number> <operator> <number>
+
+    Returns the result or raises ValueError for malformed input.
+    """
+    parts = expr.strip().split()
+    if len(parts) != 3:
+        raise ValueError("Expression must have exactly three parts: number operator number")
+
+    left_str, op, right_str = parts
+
+    # Convert operands to float (or int if possible)
+    try:
+        left = float(left_str) if '.' in left_str else int(left_str)
+        right = float(right_str) if '.' in right_str else int(right_str)
+    except ValueError as e:
+        raise ValueError(f"Invalid number format: {e}")
+
+    if op not in OPS:
+        raise ValueError(f"Unsupported operator '{op}'. Use one of +, -, *, /")
+
+    # Division by zero guard
+    if op == '/' and right == 0:
+        raise ZeroDivisionError("division by zero is undefined")
+
+    return OPS[op](left, right)
+
 
 def main():
-    """Main function to run the calculator"""
-    print("Simple Calculator")
-    print("Operations available:")
-    print("1. Add")
-    print("2. Subtract")
-    print("3. Multiply")
-    print("4. Divide")
+    if len(sys.argv) == 2:
+        # Allow passing the whole expression as a single argument
+        expr = sys.argv[1]
+    else:
+        # Interactive mode: read from stdin
+        expr = input("Enter calculation (e.g., '5 + 3'): ")
 
-    while True:
-        try:
-            choice = input("Enter operation (1/2/3/4): ")
-            if choice not in ['1', '2', '3', '4']:
-                print("Invalid input. Please try again.")
-                continue
+    try:
+        result = evaluate(expr)
+        print(f"Result: {result}")
+    except Exception as e:
+        print(f"Error: {e}")
 
-            num1 = float(input("Enter first number: "))
-            num2 = float(input("Enter second number: "))
-
-            if choice == '1':
-                print(f"Result: {num1} + {num2} = {add(num1, num2)}")
-            elif choice == '2':
-                print(f"Result: {num1} - {num2} = {subtract(num1, num2)}")
-            elif choice == '3':
-                print(f"Result: {num1} * {num2} = {multiply(num1, num2)}")
-            elif choice == '4':
-                print(f"Result: {num1} / {num2} = {divide(num1, num2)}")
-
-            next_calculation = input("Do you want to perform another calculation? (yes/no): ")
-            if next_calculation.lower() != 'yes':
-                print("Goodbye!")
-                break
-        except ValueError as e:
-            print(f"Error: {e}")
-        except Exception as e:
-            print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
     main()

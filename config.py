@@ -1,4 +1,4 @@
-CODING_AGENT = "devstral-small-2:latest"
+CODING_AGENT = "nemotron-3-nano"
 
 GPU_LAYERS = -1 #Force GPU detection and run model on GPU (full gpu offload)
 CONTEXT_SIZE = 4096 #Limit context size to 4K
