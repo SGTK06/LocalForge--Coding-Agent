@@ -1,26 +1,10 @@
 # LangGraph Agentic Coder
 
-**Agentic Coder Built Using LangGraph to Orchestrate Multiple Agents to follow Test Driven Development for Developing Software**
+**Agentic Coder Built Using LangGraph to Create a Coding Agent that runs on device**
 
-_Development Flow: Plan -> Blackbox Tests -> Code -> Correct -> Repeat_
+**Steps to Run Agent**
+1. Clone the Repository
+2. Go to main.py
+3. Search for inputs and modify the content of HumanMessage to the desired prompt
 
-The development process follows the Red-Green-Refactor Cycle of Test Driven Development
-
-The Planning Agent is expected to plan the development of the project:
-
-- Plan the software architecture
-- Decide the technical details and the requirements for the project
-- Communicate the requirements with the Testing Agent
-
-The Testing Agent is expected to:
-
-- Develop a testing plan for the software
-- Document the testing plan
-- Develop testcases according to the testing plan
-
-The Coding Agent is expected to:
-
-- Implement the software according to the plan
-- Debug or Refactor the code until all test cases pass
-
-<img src="https://github.com/SGTK06/LangGraph-Agentic-Coder/blob/main/Project-Plan/AgentStructure.drawio.png">
+# User Interface is currently under development
